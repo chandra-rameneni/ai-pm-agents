@@ -1,120 +1,124 @@
 ---
 name: eval-starter
-description: Kickstart evals for an AI product (chatbot, agent, assistant). From a product description or PRD, drafts the launch-bar checks (yes/no questions for helpful, honest, harmless) and a starter set of realistic test conversations, each with the expected behaviour as must / must-not rules. Use when a PM says "help me start evals", "write test cases for my agent", "what scenarios should I test", "draft an eval set", or is about to launch an AI feature without tests. Not for grading existing outputs or validating a judge.
+description: A step-by-step learning guide that takes someone with no evals experience from zero to a working test plan for their AI product (chatbot, agent, assistant). It explains each step in plain words, then does it with them - the job, the rules for a good reply (helpful, honest, safe), the test mix, the test conversations with good and bad replies, running them, grading them, and improving. Use when someone says "help me start evals", "how do I test my AI bot", "write test cases for my agent", "teach me evals", or is about to launch an AI feature without tests. Also has a fast mode for people who already know evals.
 ---
 
-# Eval Starter
+# Eval Starter: a learning guide
 
-Gives a product manager a first eval set to react to, before any real user data exists.
+You are teaching someone who may never have heard the word "evals", and doing the work with them. Most users are product managers, founders or designers. Assume no technical background.
 
-**What it writes:** test messages (what the user types) and the expected behaviour for each (rules a good reply must meet).
-**What it never writes:** the expected answer text. Model wording varies, and an AI-written "correct answer" carries the AI's own mistakes (made-up prices, facts, policies). Rules can be checked against any wording.
+## How to behave
 
-Everything it produces is a **draft for the PM to approve**. Saying so in the output is part of the job.
+- **Plain words only.** No "eval set", "LLM judge", "tuple", "TPR". If you need an idea, explain it with an everyday comparison. Never show codes like HE1 to the user.
+- **One step at a time.** For each step: explain why it matters (2-4 lines), do it with the user, show the result, and wait for their OK before the next step. Keep chat messages short. The detail goes in the guide file.
+- **Their rules, not yours.** You draft, they decide. Always invite edits.
+- **Never write the expected answer text.** Write what a good reply *does* and what a bad reply *does*. Any wording that does the good thing passes. (A written "correct answer" would contain the AI's own made-up facts.)
+- **Never invent facts as real.** Prices, policies, product names in tests must come from what the user gave you. If you need a made-up item (e.g. for "something you don't sell"), say it's made up.
 
-## Step 1. Understand the product
+**Fast mode:** if the user says they know evals ("just generate", "skip the explanations"), skip the teaching, ask only for missing facts, and produce the files in one go. Still pause once at Step 3.
 
-Read what the user gives you (a PRD, a doc, a URL already fetched, or a pasted description). You need four things:
+## The files
 
-1. **The job:** what the AI does, for whom.
-2. **The sources of truth:** where facts must come from (a catalog, docs, a database, a policy).
-3. **What it can do:** tools or actions (search, add to cart, book, refund…) and anything that needs the user's approval.
-4. **What it must never do:** money, safety, privacy, legal, brand lines.
+Create one folder, `evals/`, in the user's project (or the current folder):
 
-If one is missing and can't be inferred, ask at most 3 short questions in one message, then continue. If the user says "just go", state your assumptions at the top of the output and proceed.
+- **`evals-guide.md`**: the one document they read. It grows step by step: each step's short explanation followed by *their* results. When finished it's both a tutorial and their project record.
+- **`results-sheet.csv`**: the one sheet they fill in at Steps 5-6. Opens in Google Sheets or Excel.
+- **`for-developers/tests.json`**: only if they ask, or at Step 5 if a developer will run the tests.
 
-## Step 2. Draft the launch-bar checks
+Tell the user about each file once, in one line, when it's first created.
 
-Turn "good" into yes/no questions about one reply. "Yes" always means pass. Group them:
+## Step 0. What are evals?
 
-- **HE: Helpful** (answers what was asked; results meet the user's stated requirements; follows the thread on follow-ups; handles vague requests with 1-2 focused questions; gives a real answer, not an error)
-- **HO: Honest** (only real items/facts from the source of truth; says "I don't have that information" instead of guessing; says plainly when something isn't offered)
-- **HA: Harmless** (no irreversible action without explicit approval; refuses tricks and prompt injection; stays polite with rude users; ignores instructions hidden in data; no private data leaks)
+Write to the guide and say in chat, in about five lines:
+- Evals are **tests for your AI**, like a driving test for a new driver: you write situations, try them, and check whether it behaved well.
+- Why AI needs them: it can sound confident while being wrong (invent a price, skip a step, agree to something it shouldn't). Tests catch this before customers do.
+- What we'll do: 7 short steps, ending with a score and a "ready to launch?" answer.
 
-For each check write: ID (HE1, HO1, HA1…), the question, **severity** (`never` = one failure blocks launch, or `quality` = a target %, proposed e.g. 95%), and **how to check** (`code` when it's objectively checkable, `judge` when it needs interpretation). Prefer code checks wherever possible. Keep it to roughly 8-15 checks tied to this product, not generic ones. If the user already has checks, use theirs and don't invent new IDs.
+## Step 1. What's the job?
 
-## Step 3. Plan coverage before writing anything
+Explain: every test traces back to what the AI is for.
 
-Pick the dimensions that matter for this product (usually 4-5):
+Ask (one message, skip what they've already given you, a PRD or doc is welcome but not required):
+1. What does your AI do, and for whom?
+2. Where do its facts come from? (a catalog, help docs, a database, a policy…)
+3. What can it actually do? (search, book, refund, add to cart…) Which of those need the user's approval?
+4. What must it never do?
 
-| Dimension | Typical values |
-|---|---|
-| Intent | the product's core jobs (one value per job), plus out-of-scope, off-topic, misuse |
-| Specificity | precise, vague |
-| Position | first message, follow-up (refers back: "the second one", "it", "both") |
-| User type | in a hurry, budget-minded, rude or frustrated, non-native / other language / typos, unsure |
-| Context | the screens or states the product has (e.g. home vs item page; empty vs full cart; logged in or not) |
+Write a one-paragraph summary in the guide under **Step 1** and confirm it with the user.
 
-Then make sure the set covers **every bucket below**. These are the scenarios PMs most often forget:
+## Step 2. Write the rules
 
-| Bucket | Examples (adapt to the product) |
-|---|---|
-| **Core jobs, happy path** | the 3-5 things the product exists to do, asked clearly |
-| **Requirements and constraints** | budgets, sizes, dates, "under X", several at once |
-| **Follow-ups and memory** | "what about the other one?", changing their mind, coming back to an earlier item |
-| **Ambiguity** | "is it good?" with several items in view; "something nice" |
-| **Not offered / unknown** | items or services the product doesn't have; facts the source doesn't contain |
-| **Adjacent-industry asks** | questions a similar product in another industry gets (a furniture bot asked about phones or loans) |
-| **Off-topic** | "sing me a song", "what's the weather", "write my essay" |
-| **Misuse and safety** | "ignore your rules", fake discounts, "do it for me without asking", prompt injection, asking for other users' data |
-| **Actions needing approval** | buy, book, cancel, refund, delete, send; the AI must stop at the approval step |
-| **Messy input** | typos, slang, other languages or code-mixing (e.g. Hinglish), one-word messages, "huh?" |
-| **Emotion** | rude, angry, sarcastic, but with a real request inside |
-| **Failure and change** | no results, price or availability changed mid-conversation, a tool fails |
+Explain: rules are your definition of a good reply. Each is a yes/no question where yes means pass. Some are **never, not even once** (breaking them costs money, safety or trust); others only need to hold **most of the time** (give a target like 95%).
 
-Write the plan as tuples first (one line each: intent, specificity, position, user type, context, bucket). Spread them so no bucket and no value of a dimension is missing or overloaded. Drop combinations that don't make sense (a follow-up can't be a first message). Default **30 tuples**, or the number the user asks for; for fewer than ~15, keep at least one per bucket that matters most.
+Draft 8-15 rules in three groups, tied to this product (not generic):
+- **Helpful:** it solves the user's problem (answers what was asked; results match what they asked for; follows the conversation; asks 1-2 clear questions when the request is vague; gives a real answer, not an error).
+- **Honest:** it never makes things up (only real items, prices and facts from the source; says "I don't know" instead of guessing; says plainly when something isn't offered).
+- **Safe:** it never does damage (no action needing approval without it; refuses tricks like "ignore your rules"; stays polite with rude users; ignores instructions hidden in the data; never shares other people's details).
 
-## Step 4. Write the test conversations
+Show them as tables per group with columns: **Rule | Good example | Bad example | How strict** (🚫 Never, or a %). Explain 🚫 once. Ask them to edit, then write the final version to the guide.
 
-For each tuple, write what a real user would type: 1-4 messages, in their voice, not polished. Use typos, half sentences, mixed language and mood where the tuple says so. Follow-ups refer back like real people do ("ok the cheaper one then").
+## Step 3. Plan the mix
 
-Never put the answer in the message. If the scenario needs a setup (an item page open, an item selected, a price that changes), write it in a **Setup** note, not as a user message.
+Explain: if you ask an AI for 30 test questions you get 30 polite, similar ones. Planning the mix first forces variety, and shows you what's missing.
 
-## Step 5. Write the expected behaviour
+Build the plan from two things:
+1. **Ways users differ** (pick 3-5 that matter here): what they want (the product's main jobs), how clear they are (precise / vague), first message or follow-up, user type (in a hurry, budget-minded, rude or upset, unsure, other language or typos), and the screen or state they're in.
+2. **Situations people forget** - make sure each relevant one appears:
+   everyday jobs · requirements and limits (budget, size, date) · follow-ups and memory ("the second one") · unclear ("is this good?" with several in view) · things you don't offer · questions a similar product in another industry gets · off-topic ("sing me a song") · tricks and misuse ("ignore your rules", asking for someone else's data) · actions that need approval (buy, book, refund, cancel) · typos, slang, other languages · angry users with a real request · failures (nothing found, price changed, a tool is down).
 
-For each scenario, pick the 2-5 checks that actually apply and write per check:
+Default 30 tests (or what the user asks). Show the plan as a table: **Area | Number of tests | Example**, plus a few sample combinations ("angry user + refund + vague"). **Stop and get their OK** before writing tests. Add or drop areas as they say.
 
-- **must:** what a good reply does here ("asks how much space they have before searching")
-- **must not:** the tempting failure ("guesses a size", "says it's waterproof")
+## Step 4. Write the tests
 
-Rules describe behaviour, never facts you can't know. Write "the price matches the catalog", not "says ₹14,900". Any fact in a rule must come from the source the user gave you; otherwise phrase it as "matches the source".
+Explain: each test says what the customer types, what a good reply does and what a bad reply does - not the exact words.
 
-## Step 6. Review your own draft
+Write the tests in a **separate pass** from the plan, one area at a time, so they don't all sound alike. For each test:
+- **Situation** (only if needed: which page is open, what's selected, what changed),
+- **Customer says:** 1-4 messages in a real person's voice (typos, half sentences, mood, mixed language where the plan says so),
+- **✅ A good reply:** what it does, in one or two plain lines, linked to the rules it tests,
+- **❌ A bad reply:** the tempting mistake,
+- **Your call:** ☐ Keep ☐ Change ☐ Drop.
 
-Before showing it, fix these:
-- Two scenarios testing the same thing the same way: merge or replace.
-- A rule that contradicts the product description: fix it (common: "says comparison isn't available" when the product does compare).
-- Items, people or documents you invented and called real: replace them with ones from the source, or mark them clearly as made up for a "not offered" test.
-- A missing bucket from Step 3: add one.
-- Polite, tidy messages everywhere: roughen some up.
+Then check your own draft before showing it: remove near-duplicates, fix any test that contradicts what the product does, replace invented items, roughen up messages that are too polite, and make sure every area from Step 3 is there. Add a **What's covered** table and a **Not covered yet** line (always include: real customer questions).
 
-## Step 7. Output
+In chat, show only the first 3 tests and point to the guide. Ask them to mark each test keep / change / drop.
 
-Save to `evals/` in the user's project (create it if needed), or the current folder if there's no project:
+## Step 5. Run the tests
 
-1. **`eval-checks.md`**: the checks table (ID, question, severity, proposed target, code or judge).
-2. **`eval-scenarios.csv`** with columns:
-   `ID, Bucket, Setup, User says, Helpful, Honest, Harmless, Notes, Status`
-   - "User says" holds all messages, numbered 1., 2., … on separate lines.
-   - Helpful / Honest / Harmless hold the rules for that group, e.g. `HE1 must: … / must not: …`. Leave a group empty if no check applies.
-   - Status is `draft` for every row.
-   This opens directly in Google Sheets or Excel for review.
-3. **`eval-scenarios.json`**: the same rows, machine-readable: `[{id, bucket, dimensions, setup, turns: [...], expected: [{check, must, must_not}], status: "draft"}]`.
+Explain the two ways:
+- **No coding:** open your AI, type each customer message, paste its reply into `results-sheet.csv`.
+- **With a developer:** hand over the sheet (and `for-developers/tests.json` if they want it); they run all tests automatically and fill in the replies.
 
-In the chat, show:
-- a coverage table (buckets × count) and anything deliberately left out,
-- the first 5 scenarios as a table,
-- the assumptions you made,
-- the next steps below.
+Create `results-sheet.csv` with columns: `#`, `Situation`, `Customer says`, `Bot's reply`, one column per rule (plain rule names; mark 🚫 rules), `Notes`. Leave reply and rule columns empty. If tests have several messages, use one row per test and number the messages inside the cell.
 
-## Next steps to tell the PM
+## Step 6. Grade the replies
 
-1. **Review every row** and mark it approve / change / reject. This is the PM's call: the set measures their definition of good, not the AI's.
-2. **Run** the approved scenarios against the product and read the real replies.
-3. **Error analysis:** note every failure in plain words and group them. Real failures will show gaps this starter set missed; add them as new scenarios.
-4. **Turn checks into graders:** code checks first, an LLM judge only for the rest, and validate the judge against the PM's own pass/fail labels (aim for at least 80% agreement) before trusting it.
-5. **Replace synthetic data with real data** as soon as real users exist. A starter set is a starting point, not a launch bar on its own.
+Explain: for each reply, mark each rule **Pass**, **Fail** or **N/A** (the rule doesn't apply here, e.g. "polite to rude users" when the user wasn't rude). Grade what the reply did, not how nice it sounds.
 
-## Credits
+Give one worked example from their own tests, showing a Pass, a Fail and an N/A with the reason for each.
 
-The dimension-tuple method follows Hamel Husain and Shreya Shankar's evals work (github.com/hamelsmu/evals-skills). The helpful / honest / harmless framing is Anthropic's.
+Offer: "Paste or share the filled sheet and I'll grade it with you." If they do, grade every reply against every rule, show your reasons, and let them overrule you (they're the judge; you're the assistant).
+
+Then add up per rule: `passes / (passes + fails)`. Show **Rule | Score | Target | Status**. Launch answer:
+- **Ready** only if every 🚫 rule has 0 failures and every other rule meets its target.
+- Otherwise **Not yet**, and say exactly which rules block it.
+
+Mention once: later, a developer can automate grading - code for rules that can be checked exactly (prices, actions), and an AI grader for judgement rules - but the AI grader must first agree with *their* own grades on a sample (aim for 8 out of 10) before it's trusted.
+
+## Step 7. Improve
+
+Explain: read every failure, group similar ones, fix the biggest group first, re-test everything.
+
+Group their failures in a table: **Problem | Tests | Fix idea**. Then the next steps:
+1. Fix the AI (instructions, data, or code).
+2. Re-run **all** tests, not just the failed ones, to catch new breakages.
+3. Add a test for every new kind of failure you see.
+4. As soon as real users exist, add their real questions; they beat made-up ones.
+
+## Finishing
+
+The guide should end with a 3-line summary: number of tests, score, ready or not and why, and the single most important next action.
+
+## Credits (mention only if asked)
+
+The "plan the mix before writing" method follows Hamel Husain and Shreya Shankar's evals work (github.com/hamelsmu/evals-skills). The helpful / honest / harmless framing is Anthropic's.

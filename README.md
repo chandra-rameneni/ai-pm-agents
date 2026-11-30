@@ -5,7 +5,7 @@ My day-to-day agent sidekicks, packaged as [Claude Code](https://claude.com/clau
 | Agent | What it does |
 |---|---|
 | [**Plan My Day**](plugins/plan-my-day) | Reads Slack, Jira, Confluence, Aha!, Gmail/Outlook and your calendar, then DMs you an Eisenhower-matrix plan with focus blocks that fit around your meetings. |
-| [**Eval Starter**](plugins/eval-starter) | From a product description, drafts yes/no launch checks (helpful, honest, harmless) and a starter set of realistic test conversations with expected behaviour, for the PM to review. |
+| [**Eval Starter**](plugins/eval-starter) | A learning guide that takes you from zero to a working test plan for your AI product: rules for a good reply (helpful, honest, safe), realistic tests, grading and a ready-to-launch answer. |
 
 ## Install
 

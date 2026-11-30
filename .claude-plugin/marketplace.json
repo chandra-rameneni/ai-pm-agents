@@ -18,8 +18,8 @@
     {
       "name": "eval-starter",
       "source": "./plugins/eval-starter",
-      "description": "Drafts launch-bar checks (helpful, honest, harmless) and a starter set of realistic test conversations with expected behaviour, from a product description.",
-      "version": "0.1.0",
+      "description": "A learning guide that takes you from zero to a working test plan for your AI product: rules for a good reply (helpful, honest, safe), realistic tests, grading and a ready-to-launch answer.",
+      "version": "0.2.0",
       "category": "product-management"
     }
   ]
