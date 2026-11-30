@@ -1,0 +1,10 @@
+{
+  "name": "eval-starter",
+  "version": "0.1.0",
+  "description": "Kickstarts evals for an AI product: from a product description, drafts yes/no quality checks (helpful, honest, harmless) and a starter set of realistic test conversations with expected behaviour, for the PM to review.",
+  "author": {"name": "Chandra Rameneni", "url": "https://github.com/chandra-rameneni"},
+  "homepage": "https://github.com/chandra-rameneni/ai-pm-agents/tree/main/plugins/eval-starter",
+  "repository": "https://github.com/chandra-rameneni/ai-pm-agents",
+  "license": "MIT",
+  "keywords": ["evals", "llm", "ai-product-management", "test-cases", "synthetic-data", "launch-criteria"]
+}
