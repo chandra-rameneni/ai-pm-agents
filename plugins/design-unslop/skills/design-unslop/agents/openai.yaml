@@ -1,0 +1,6 @@
+interface:
+  display_name: "Design Unslop"
+  short_description: "Plan-first UI redesign drawing on 12 design skill sets; no code until you approve"
+  default_prompt: "Use $design-unslop to review my UI and give me one design plan to approve before any code is written."
+policy:
+  allow_implicit_invocation: true

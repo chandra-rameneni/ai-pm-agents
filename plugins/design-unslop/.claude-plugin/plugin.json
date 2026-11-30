@@ -1,7 +1,7 @@
 {
   "name": "design-unslop",
   "version": "0.1.0",
-  "description": "Plan-first design pipeline: design system, bold direction, critique, usability audit and screenshot testing, with specialists from a 300-guide library picked for each ask. You approve one plan before any code is written.",
+  "description": "Plan-first design for websites, landing pages, dashboards and web apps, drawing on 12 open-source design skill sets. It builds a design system, sets a bold direction, critiques and polishes, audits usability and accessibility, and tests with screenshots at phone, tablet and desktop sizes. For each request it adds specialists from a 312-guide library: animation, typography, color, layout, copy, forms, conversion, 3D/WebGL, illustration and UX laws. You approve one plan before any code is written.",
   "author": {
     "name": "Chandra Rameneni",
     "url": "https://github.com/chandra-rameneni"
