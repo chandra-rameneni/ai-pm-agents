@@ -19,7 +19,7 @@
       "name": "eval-starter",
       "source": "./plugins/eval-starter",
       "description": "A learning guide that takes you from zero to a working test plan for your AI product: rules for a good reply (helpful, honest, safe), realistic tests, grading and a ready-to-launch answer.",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "category": "product-management"
     }
   ]

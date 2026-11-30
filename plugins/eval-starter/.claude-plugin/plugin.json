@@ -1,6 +1,6 @@
 {
   "name": "eval-starter",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "A step-by-step learning guide for testing an AI product from zero: explains and does each step with you - the job, rules for a good reply (helpful, honest, safe), the test mix, tests with good and bad replies, running, grading and improving.",
   "author": {
     "name": "Chandra Rameneni",
