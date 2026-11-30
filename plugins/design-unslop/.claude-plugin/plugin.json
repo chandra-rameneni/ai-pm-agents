@@ -1,0 +1,20 @@
+{
+  "name": "design-unslop",
+  "version": "0.1.0",
+  "description": "Plan-first design pipeline: design system, bold direction, critique, usability audit and screenshot testing, with specialists from a 300-guide library picked for each ask. You approve one plan before any code is written.",
+  "author": {
+    "name": "Chandra Rameneni",
+    "url": "https://github.com/chandra-rameneni"
+  },
+  "homepage": "https://github.com/chandra-rameneni/ai-pm-agents/tree/main/plugins/design-unslop",
+  "repository": "https://github.com/chandra-rameneni/ai-pm-agents",
+  "license": "MIT",
+  "keywords": [
+    "design",
+    "ui",
+    "ux",
+    "frontend",
+    "design-system",
+    "anti-slop"
+  ]
+}

@@ -10,6 +10,8 @@ last_plan.json
 usage.jsonl
 runs.jsonl
 *-workspace/
+# A design-unslop library guide whose name happens to end in -workspace
+!plugins/design-unslop/skills/design-unslop/library/**/*-workspace/
 .DS_Store
 __pycache__/
 *.pyc

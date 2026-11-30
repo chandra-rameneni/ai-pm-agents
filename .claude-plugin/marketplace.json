@@ -21,6 +21,13 @@
       "description": "A learning guide that takes you from zero to a working test plan for your AI product: rules for a good reply (helpful, honest, safe), realistic tests, grading and a ready-to-launch answer.",
       "version": "0.3.0",
       "category": "product-management"
+    },
+    {
+      "name": "design-unslop",
+      "source": "./plugins/design-unslop",
+      "description": "Plan-first design pipeline: design system, bold direction, critique, usability audit and screenshot testing, with specialists from a 300-guide library picked for each ask. You approve one plan before any code is written.",
+      "version": "0.1.0",
+      "category": "design"
     }
   ]
 }
