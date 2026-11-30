@@ -5,9 +5,4 @@ interface:
     UI problems, and recommend what to improve first. Don't modify anything or write plans
     yet.
 policy:
-  products:
-  - chatgpt
-  - codex
-  - api
-  - atlas
   allow_implicit_invocation: true
